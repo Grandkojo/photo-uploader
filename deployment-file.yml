@@ -1,0 +1,13 @@
+template-file-path: templates/main.yml
+parameters:
+  TemplatesBucketName: photo-uploader-cfn-843632604592
+  ProjectName: photo-uploader
+  GitHubOrg: Grandkojo
+  DeployPipeline: 'true'
+  ContainerImage: public.ecr.aws/docker/library/node:20-alpine
+  Environment: prod
+  GitHubRepo: photo-uploader
+tags:
+  Project: photo-uploader
+  ManagedBy: CloudFormation
+  Environment: prod
