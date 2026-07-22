@@ -9,7 +9,7 @@
   "containerDefinitions": [
     {
       "name": "photo-uploader",
-      "image": "<IMAGE1_NAME>",
+      "image": "<photo-uploader>",
       "portMappings": [
         {
           "containerPort": 3000,
