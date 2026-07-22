@@ -4,12 +4,12 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "512",
   "memory": "1024",
-  "executionRoleArn": "<EXECUTION_ROLE_ARN>",
-  "taskRoleArn": "<TASK_ROLE_ARN>",
+  "executionRoleArn": "arn:aws:iam::843632604592:role/photo-uploader-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::843632604592:role/photo-uploader-ecs-task-role",
   "containerDefinitions": [
     {
       "name": "photo-uploader",
-      "image": "<IMAGE_URI>",
+      "image": "<IMAGE1_NAME>",
       "portMappings": [
         {
           "containerPort": 3000,
@@ -18,22 +18,22 @@
       ],
       "environment": [
         { "name": "PORT", "value": "3000" },
-        { "name": "AWS_REGION", "value": "<AWS_REGION>" },
-        { "name": "S3_BUCKET", "value": "<S3_BUCKET>" },
-        { "name": "CLOUDFRONT_DOMAIN", "value": "<CLOUDFRONT_DOMAIN>" },
+        { "name": "AWS_REGION", "value": "eu-west-1" },
+        { "name": "S3_BUCKET", "value": "photo-uploader-photos-843632604592" },
+        { "name": "CLOUDFRONT_DOMAIN", "value": "d32xoncl90gklp.cloudfront.net" },
         { "name": "DB_PORT", "value": "5432" },
         { "name": "DB_NAME", "value": "photodb" }
       ],
       "secrets": [
-        { "name": "DB_HOST", "valueFrom": "<DB_HOST_SECRET_ARN>" },
-        { "name": "DB_USER", "valueFrom": "<DB_USER_SECRET_ARN>" },
-        { "name": "DB_PASSWORD", "valueFrom": "<DB_PASSWORD_SECRET_ARN>" }
+        { "name": "DB_HOST", "valueFrom": "arn:aws:secretsmanager:eu-west-1:843632604592:secret:/photo-uploader/db/host-mLwrtz" },
+        { "name": "DB_USER", "valueFrom": "arn:aws:secretsmanager:eu-west-1:843632604592:secret:/photo-uploader/db/username-FoDge6" },
+        { "name": "DB_PASSWORD", "valueFrom": "arn:aws:ssm:eu-west-1:843632604592:parameter/photo-uploader/db/password" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/photo-uploader",
-          "awslogs-region": "<AWS_REGION>",
+          "awslogs-region": "eu-west-1",
           "awslogs-stream-prefix": "ecs"
         }
       },
